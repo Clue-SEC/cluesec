@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClueSEC — Cybersecurity & AI, explained</title>
+<meta name="description" content="ClueSEC shares clear writing and open-source projects on cybersecurity and AI. Ask us about a topic.">
+<link rel="canonical" href="https://cluesec.com/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307051a'/%3E%3Cpath d='M16 3 5 7.5v7c0 7 4.7 12.3 11 14 6.3-1.7 11-7 11-14v-7L16 3Z' fill='none' stroke='%23a78bfa' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='14.5' cy='14.5' r='4.3' fill='none' stroke='%23f5d0fe' stroke-width='2.2'/%3E%3Cpath d='m17.8 17.8 3.7 3.7' stroke='%23f5d0fe' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- Link previews (LinkedIn, WhatsApp, X...) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClueSEC">
+<meta property="og:title" content="ClueSEC — Cybersecurity & AI, explained">
+<meta property="og:description" content="Free articles and open-source projects on cybersecurity and AI. Ask us anything.">
+<meta property="og:url" content="https://cluesec.com/">
+<meta property="og:image" content="https://cluesec.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ============ 1. COLORS & BASICS (change the look here) ============ */
+  :root {
+    --bg: #07051a;          /* near-black violet */
+    --bg-alt: #0c0924;
+    --card: rgba(255,255,255,0.04);
+    --border: rgba(167, 139, 250, 0.18);
+    --text: #f1eefe;
+    --muted: #a9a3c9;
+    --violet: #a855f7;
+    --blue: #3b5bff;
+    --pink: #e879f9;
+    --grad: linear-gradient(90deg, #3b5bff 0%, #8b5cf6 55%, #c026d3 100%);
+    --radius: 16px;
+    --max: 1160px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  a { color: #c4b5fd; text-decoration: none; }
+  .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+  .mono { font-family: "JetBrains Mono", monospace; }
+  .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* ============ 2. NAVIGATION BAR ============ */
+  nav {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(7, 5, 26, 0.7);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(167,139,250,0.10);
+  }
+  nav .container { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; color: var(--text); }
+  .logo svg { width: 28px; height: 28px; }
+  .logo b { font-weight: 700; }
+  .logo b span { color: #a78bfa; }
+  .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+  .nav-links a { color: #d6d1f0; font-size: 0.95rem; font-weight: 500; transition: color .15s; }
+  .nav-links a:hover { color: #fff; }
+  .nav-cta { padding: 9px 20px; border-radius: 999px; background: var(--grad); color: #fff !important; font-weight: 600; }
+
+  /* ============ 3. HERO ============ */
+  .hero { position: relative; overflow: hidden; padding: 90px 0 110px; }
+  /* Glowing light beams behind the hero */
+  .beams { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .beams i {
+    position: absolute; top: -10%; height: 120%; width: 140px;
+    border-radius: 999px; filter: blur(46px); opacity: .55;
+    animation: sway 9s ease-in-out infinite alternate;
+  }
+  .beams i:nth-child(1) { left: 8%;  background: linear-gradient(#1e1b6e00, #3b5bff, #1e1b6e00); transform: rotate(14deg); }
+  .beams i:nth-child(2) { left: 24%; background: linear-gradient(#0000, #8b5cf6, #0000); transform: rotate(-10deg); animation-delay: -3s; }
+  .beams i:nth-child(3) { left: 40%; background: linear-gradient(#0000, #c026d3, #0000); transform: rotate(8deg); opacity: .4; animation-delay: -5s; }
+  .beams i:nth-child(4) { left: 58%; background: linear-gradient(#0000, #4f46e5, #0000); transform: rotate(-14deg); animation-delay: -2s; }
+  .beams i:nth-child(5) { left: 76%; background: linear-gradient(#0000, #a855f7, #0000); transform: rotate(10deg); animation-delay: -6s; }
+  .beams::after { /* darken bottom so text stays readable */
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 40%, transparent 0%, rgba(7,5,26,.55) 60%),
+                linear-gradient(to bottom, rgba(7,5,26,.2), var(--bg) 96%);
+  }
+  @keyframes sway { to { translate: 30px 0; opacity: .7; } }
+
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 500;
+    color: #d8ccff; background: rgba(139,92,246,0.12); border: 1px solid var(--border);
+    border-radius: 999px; padding: 6px 14px; margin-bottom: 26px;
+  }
+  .tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 10px var(--pink); }
+  .hero h1 { font-size: clamp(2.3rem, 5.2vw, 4rem); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+  .hero p { color: var(--muted); font-size: 1.12rem; max-width: 560px; margin: 22px 0 36px; }
+  .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px; border-radius: 999px;
+    font-weight: 600; font-size: 0.98rem; transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--grad); color: #fff; box-shadow: 0 8px 30px rgba(99, 70, 255, 0.35); }
+  .btn-primary:hover { box-shadow: 0 10px 40px rgba(168, 85, 247, 0.5); }
+  .btn-ghost { color: #e9e4ff; border: 1px solid var(--border); background: rgba(255,255,255,0.03); }
+  .btn-ghost:hover { border-color: #a78bfa; }
+
+  .stats { display: flex; gap: 36px; margin-top: 56px; flex-wrap: wrap; }
+  .stat { padding-left: 18px; border-left: 1px solid var(--border); }
+  .stat:first-child { padding-left: 0; border-left: 0; }
+  .stat strong { display: block; font-size: 1.9rem; font-weight: 600; }
+  .stat span { color: var(--muted); font-size: 0.92rem; }
+
+  .hero-art { position: relative; aspect-ratio: 1 / 1; max-width: 480px; justify-self: end; width: 100%; }
+  .hero-art svg { width: 100%; height: 100%; overflow: visible; }
+  .float { animation: float 5s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+  .twinkle circle { animation: tw 3s ease-in-out infinite; }
+  .twinkle circle:nth-child(3n) { animation-delay: -1s; }
+  .twinkle circle:nth-child(3n+1) { animation-delay: -2s; }
+  @keyframes tw { 50% { opacity: .2; } }
+
+  /* ============ 4. SECTIONS (shared style) ============ */
+  section { padding: 90px 0; position: relative; }
+  section.glow::before {
+    content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,58,237,.22), transparent 70%);
+    top: -120px; right: -120px; z-index: 0; pointer-events: none;
+  }
+  section.glow-left::before { right: auto; left: -160px; background: radial-gradient(circle, rgba(59,91,255,.2), transparent 70%); }
+  .section-head { margin-bottom: 40px; }
+  .section-head .label { font-size: 0.85rem; font-weight: 600; letter-spacing: .02em; }
+  .section-head h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); font-weight: 700; letter-spacing: -0.015em; margin: 8px 0 10px; }
+  .section-head p { color: var(--muted); max-width: 620px; }
+
+  /* Topic tiles */
+  .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .topic {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 28px 24px; backdrop-filter: blur(6px); transition: border-color .2s, transform .2s;
+  }
+  .topic:hover { border-color: rgba(192,132,252,.5); transform: translateY(-3px); }
+  .icon {
+    width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 18px;
+    background: linear-gradient(135deg, rgba(59,91,255,.25), rgba(192,38,211,.25));
+    border: 1px solid rgba(192,132,252,.35);
+    box-shadow: 0 0 24px rgba(139,92,246,.25);
+  }
+  .icon svg { width: 24px; height: 24px; stroke: #e9d5ff; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .topic h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 6px; }
+  .topic p { color: var(--muted); font-size: 0.95rem; }
+
+  /* Cards (blog + projects) */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 20px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 24px; display: flex; flex-direction: column; gap: 10px; color: inherit;
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+  }
+  .card:hover { border-color: rgba(192,132,252,.55); transform: translateY(-4px); box-shadow: 0 14px 40px rgba(76, 29, 149, .35); }
+  .card .meta { font-size: 0.8rem; color: var(--muted); }
+  .card h3 { font-size: 1.1rem; font-weight: 600; }
+  .card p { color: var(--muted); font-size: 0.95rem; flex-grow: 1; }
+  .card .more { font-weight: 600; font-size: 0.9rem; color: #c4b5fd; }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { font-size: 0.75rem; font-weight: 600; padding: 3px 11px; border-radius: 999px; background: rgba(168,85,247,.15); color: #e9d5ff; border: 1px solid rgba(168,85,247,.3); }
+  .pill.blue { background: rgba(59,91,255,.15); color: #c7d2fe; border-color: rgba(59,91,255,.35); }
+  .see-all { margin-top: 32px; }
+  .note { color: var(--muted); font-size: 0.85rem; margin-top: 14px; font-style: italic; }
+
+  /* ============ 5. ASK FORM ============ */
+  .ask-wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 56px; align-items: start; }
+  .checks { list-style: none; margin-top: 22px; display: grid; gap: 12px; color: #d6d1f0; }
+  .checks li { display: flex; align-items: center; gap: 10px; }
+  .checks svg { width: 20px; height: 20px; flex: none; stroke: #c084fc; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  form {
+    background: rgba(255,255,255,0.035); border: 1px solid var(--border); border-radius: 20px;
+    padding: 32px; display: grid; gap: 18px; backdrop-filter: blur(8px);
+    box-shadow: 0 20px 60px rgba(20, 10, 60, .5);
+  }
+  label { font-size: 0.9rem; font-weight: 500; display: block; margin-bottom: 6px; color: #e4defb; }
+  input, select, textarea {
+    width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: rgba(7,5,26,.7); color: var(--text); font: inherit; font-size: 1rem;
+  }
+  select option { background: #120e2e; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid #8b5cf6; border-color: transparent; }
+  textarea { min-height: 130px; resize: vertical; }
+  button[type=submit] { cursor: pointer; border: none; font: inherit; justify-content: center; }
+  #form-status { font-size: 0.9rem; }
+  .form-privacy { font-size: 0.82rem; color: var(--muted); }
+  .form-privacy a { text-decoration: underline; }
+
+  /* Privacy notice */
+  .privacy { max-width: 760px; }
+  .privacy h3 { font-size: 1.05rem; font-weight: 600; margin: 26px 0 6px; }
+  .privacy p, .privacy li { color: var(--muted); font-size: 0.95rem; }
+  .privacy ul { padding-left: 20px; display: grid; gap: 4px; }
+  .privacy a { text-decoration: underline; }
+  .hidden { display: none; }
+
+  /* ============ 6. FOOTER ============ */
+  footer { padding: 36px 0; border-top: 1px solid rgba(167,139,250,0.12); color: var(--muted); font-size: 0.9rem; }
+  footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer .links { display: flex; gap: 22px; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: #fff; }
+
+  /* ============ 7. MOBILE ============ */
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-art { justify-self: center; max-width: 340px; order: -1; }
+    .ask-wrap { grid-template-columns: 1fr; gap: 32px; }
+  }
+  @media (max-width: 640px) {
+    .nav-links { gap: 16px; }
+    .nav-links li.hide-sm { display: none; }
+    .hero { padding: 50px 0 70px; }
+    .stats { gap: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .beams i, .float, .twinkle circle { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+<nav>
+  <div class="container">
+    <a href="#" class="logo">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b5bff"/><stop offset="1" stop-color="#c026d3"/></linearGradient></defs>
+        <path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7L16 2Z" fill="none" stroke="url(#lg)" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="14.5" cy="14.5" r="4.5" fill="none" stroke="#e9d5ff" stroke-width="2"/>
+        <path d="m18 18 4 4" stroke="#e9d5ff" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <b>Clue<span>SEC</span></b>
+    </a>
+    <ul class="nav-links">
+      <li class="hide-sm"><a href="#topics">Topics</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#ask" class="nav-cta">Ask us</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="beams" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="container hero-grid">
+    <div>
+      <span class="tag"><span class="dot"></span>Cybersecurity × Artificial Intelligence</span>
+      <h1>Understand security and AI, <span class="grad-text">one clue at a time.</span></h1>
+      <p>ClueSEC shares plain-language articles, hands-on open-source projects, and answers to the questions you actually have about cybersecurity and artificial intelligence.</p>
+      <div class="btns">
+        <a href="#ask" class="btn btn-primary">Ask about a topic</a>
+        <a href="#blog" class="btn btn-ghost">Read the blog</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong class="grad-text">4</strong><span>Topics covered</span></div>
+        <div class="stat"><strong class="grad-text">Free</strong><span>For everyone</span></div>
+        <div class="stat"><strong class="grad-text">Open</strong><span>Source on GitHub</span></div>
+      </div>
+    </div>
+
+    <!-- Glowing shield illustration (pure SVG, no image files) -->
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs>
+          <linearGradient id="cone" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#c084fc" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="shieldFill" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#4f46e5"/><stop offset=".6" stop-color="#9333ea"/><stop offset="1" stop-color="#c026d3"/>
+          </linearGradient>
+          <linearGradient id="side" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#3b1d8f"/><stop offset=".5" stop-color="#6d28d9"/><stop offset="1" stop-color="#3b1d8f"/>
+          </linearGradient>
+          <radialGradient id="floorGlow"><stop offset="0" stop-color="#a855f7" stop-opacity=".7"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></radialGradient>
+          <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+          <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+
+        <!-- floor glow -->
+        <ellipse cx="200" cy="330" rx="190" ry="48" fill="url(#floorGlow)"/>
+        <!-- light cone -->
+        <path d="M120 300 L60 20 L340 20 L280 300 Z" fill="url(#cone)" opacity=".55"/>
+
+        <!-- pedestal -->
+        <ellipse cx="200" cy="318" rx="120" ry="30" fill="#2a1466" stroke="#c084fc" stroke-opacity=".5"/>
+        <path d="M110 270 v40 a90 22 0 0 0 180 0 v-40 Z" fill="url(#side)"/>
+        <ellipse cx="200" cy="270" rx="90" ry="22" fill="#5b21b6" stroke="#e9d5ff" stroke-width="2"/>
+        <ellipse cx="200" cy="270" rx="64" ry="14" fill="none" stroke="#f0abfc" stroke-opacity=".8" filter="url(#blur3)" stroke-width="4"/>
+        <!-- glowing pins -->
+        <g fill="#c084fc">
+          <rect x="62" y="290" width="10" height="34" rx="5" opacity=".8"/>
+          <rect x="328" y="290" width="10" height="34" rx="5" opacity=".8"/>
+          <rect x="195" y="330" width="10" height="34" rx="5"/>
+        </g>
+        <g fill="#fae8ff"><ellipse cx="67" cy="290" rx="5" ry="2.5"/><ellipse cx="333" cy="290" rx="5" ry="2.5"/><ellipse cx="200" cy="330" rx="5" ry="2.5"/></g>
+
+        <!-- floating shield -->
+        <g class="float">
+          <ellipse cx="200" cy="160" rx="85" ry="85" fill="#9333ea" opacity=".35" filter="url(#blur8)"/>
+          <!-- orbit ring -->
+          <ellipse cx="200" cy="165" rx="118" ry="30" fill="none" stroke="#c4b5fd" stroke-opacity=".55" stroke-width="1.5"/>
+          <circle cx="86" cy="170" r="4" fill="#f0abfc"/>
+          <path d="M200 70 130 98v52c0 44 30 78 70 90 40-12 70-46 70-90V98Z" fill="url(#shieldFill)" stroke="#f5d0fe" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M200 86 144 108v42c0 35 24 62 56 72Z" fill="#fff" opacity=".1"/>
+          <!-- lock -->
+          <rect x="176" y="146" width="48" height="40" rx="8" fill="#1e0b4b" stroke="#f5d0fe" stroke-width="2.5"/>
+          <path d="M186 146v-10a14 14 0 0 1 28 0v10" fill="none" stroke="#f5d0fe" stroke-width="2.5"/>
+          <circle cx="200" cy="164" r="5" fill="#f0abfc"/>
+          <rect x="198" y="166" width="4" height="10" rx="2" fill="#f0abfc"/>
+          <!-- front part of orbit ring -->
+          <path d="M82 165 a118 30 0 0 0 236 0" fill="none" stroke="#e9d5ff" stroke-width="2"/>
+          <circle cx="300" cy="183" r="5" fill="#fff"/>
+        </g>
+
+        <!-- particles -->
+        <g class="twinkle" fill="#f5d0fe">
+          <circle cx="110" cy="60" r="2.5"/><circle cx="150" cy="35" r="1.8"/><circle cx="260" cy="48" r="3"/>
+          <circle cx="300" cy="90" r="2"/><circle cx="90" cy="120" r="1.6"/><circle cx="320" cy="140" r="2.4"/>
+          <circle cx="240" cy="20" r="1.6"/><circle cx="130" cy="230" r="2"/><circle cx="285" cy="240" r="2.6"/>
+          <circle cx="70" cy="200" r="1.6"/><circle cx="340" cy="215" r="1.8"/><circle cx="205" cy="28" r="2.2"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- ================= TOPICS ================= -->
+<section id="topics" class="glow">
+  <div class="container">
+    <div class="section-head">
+      <span class="label grad-text">Topics</span>
+      <h2>What we cover</h2>
+      <p>The areas we write about, build projects in, and answer questions on.</p>
+    </div>
+    <div class="topics">
+      <div class="topic">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.6 8 9.8 4.6-1.2 8-4.8 8-9.8V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Cybersecurity basics</h3><p>Threats, defenses and good habits, explained from the ground up.</p>
+      </div>
+      <div class="topic">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
+        <h3>AI &amp; machine learning</h3><p>How modern AI works and how to use it well.</p>
+      </div>
+      <div class="topic">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.5"/></svg></div>
+        <h3>AI security</h3><p>Securing AI systems and using AI to strengthen security.</p>
+      </div>
+      <div class="topic">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></div>
+        <h3>Hands-on labs</h3><p>Practical projects and tools you can run yourself.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BLOG (Substack) ================= -->
+<section id="blog" class="glow-left glow">
+  <div class="container">
+    <div class="section-head">
+      <span class="label grad-text">Blog</span>
+      <h2>Latest from the blog</h2>
+      <p>Our articles are published on Substack. Subscribe there to get new posts by email.</p>
+    </div>
+    <div class="grid" id="blog-grid"><!-- filled by the script below --></div>
+    <div class="see-all"><a class="btn btn-ghost" id="substack-link" href="#" target="_blank" rel="noopener">All posts on Substack →</a></div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS (GitHub) ================= -->
+<section id="projects" class="glow">
+  <div class="container">
+    <div class="section-head">
+      <span class="label grad-text">Projects</span>
+      <h2>Open-source projects</h2>
+      <p>Tools and experiments we build in the open, pulled straight from our GitHub.</p>
+    </div>
+    <div class="grid" id="projects-grid"><!-- filled by the script below --></div>
+    <p class="note hidden" id="projects-note"></p>
+    <div class="see-all"><a class="btn btn-ghost" id="github-link" href="#" target="_blank" rel="noopener">See everything on GitHub →</a></div>
+  </div>
+</section>
+
+<!-- ================= ASK FORM ================= -->
+<section id="ask" class="glow-left glow">
+  <div class="container ask-wrap">
+    <div class="section-head">
+      <span class="label grad-text">Ask us</span>
+      <h2>Have a question?</h2>
+      <p>Tell us what you'd like to understand. We answer directly, and the best questions become blog posts or projects.</p>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>No question is too basic</li>
+        <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>We reply by email</li>
+        <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Your details are never shared</li>
+      </ul>
+    </div>
+    <form id="ask-form">
+      <div><label for="name">Name</label><input id="name" name="name" required></div>
+      <div><label for="email">Email</label><input id="email" name="email" type="email" required></div>
+      <div>
+        <label for="topic">Topic</label>
+        <select id="topic" name="topic">
+          <option>Cybersecurity</option>
+          <option>AI &amp; machine learning</option>
+          <option>AI security</option>
+          <option>One of your projects</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div><label for="message">Your question</label><textarea id="message" name="message" required></textarea></div>
+      <!-- Spam trap: real people never see or fill this -->
+      <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off">
+      <button type="submit" class="btn btn-primary">Send question</button>
+      <p id="form-status"></p>
+      <p class="form-privacy">We only use your name and email to reply to you. See our <a href="#privacy">privacy notice</a>.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= PRIVACY NOTICE ================= -->
+<section id="privacy">
+  <div class="container privacy">
+    <div class="section-head" style="margin-bottom:0">
+      <span class="label grad-text">Privacy</span>
+      <h2>Privacy notice</h2>
+      <p>Last updated: 30 November 2026</p>
+    </div>
+    <h3>Who is responsible</h3>
+    <p>ClueSEC (cluesec.com) is responsible for the personal data collected on this website. You can reach us about privacy through the <a href="#ask">Ask us form</a> by choosing “Something else”.</p>
+    <h3>What we collect</h3>
+    <p>Only what you type into the Ask us form: your name, your email address, the topic you pick and your question. This website uses no cookies and no tracking or advertising tools.</p>
+    <h3>Why we use it</h3>
+    <p>Only to answer your question. If a question inspires a blog post, we never publish your name or email; we only reuse the topic. We never sell or share your details for marketing. Legal basis: our legitimate interest in replying to messages you send us (GDPR Article 6(1)(f)).</p>
+    <h3>How long we keep it</h3>
+    <p>We delete your message and contact details no later than 12 months after our last reply, or sooner if you ask.</p>
+    <h3>Your rights</h3>
+    <p>Under the GDPR you can ask to see, correct or delete your data, or object to how we use it. Send your request through the Ask us form and we will answer within one month. You can also complain to your data protection authority; in France that is the <a href="https://www.cnil.fr" target="_blank" rel="noopener">CNIL</a>.</p>
+  </div>
+</section>
+
+<!-- ================= LEGAL NOTICE ================= -->
+<section id="legal" style="padding-top:0">
+  <div class="container privacy">
+    <div class="section-head" style="margin-bottom:0">
+      <span class="label grad-text">Legal</span>
+      <h2>Legal notice <span style="color:var(--muted);font-weight:500">(Mentions légales)</span></h2>
+    </div>
+    <h3>Publisher</h3>
+    <p>ClueSEC is a personal, non-commercial project run by a private individual. As allowed by Article 6-III-2 of the French law n° 2004-575 of 21 June 2004 (LCEN), the publisher has chosen not to publish their personal details; they have been provided to the host. You can contact the publisher through the <a href="#ask">Ask us form</a>.</p>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <span>© <span id="year"></span> ClueSEC · cluesec.com</span>
+    <div class="links">
+      <a id="foot-substack" href="#" target="_blank" rel="noopener">Substack</a>
+      <a id="foot-github" href="#" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/company/cluesec/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#ask">Contact</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#legal">Legal notice</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   SETTINGS: this is the only part you need to edit
+   ===================================================================== */
+const SETTINGS = {
+  githubUsername: "Clue-SEC",
+  substackUrl: "https://cluesec.substack.com",
+  web3formsKey: "MzgzNzQ1ZTkyNWU1LWE1MGItNmI4NC02YzU1LTQ5ODVjM2Iw", // encoded Web3Forms key
+  maxProjects: 6
+};
+
+/* Blog posts: add a new block for each Substack post (newest first) */
+const BLOG_POSTS = [
+  { title: "How Attackers Are Using LLMs, and How Defenders Are Fighting Back", date: "Jun 2026", tag: "AI security",
+    summary: "The same technology you use every day is being turned into a weapon. Here's both sides of the fight.",
+    url: "https://cluesec.substack.com/p/how-attackers-are-using-llms-and" }
+];
+
+/* =====================================================================
+   The code below makes the page work; no need to edit it
+   ===================================================================== */
+{
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Small helper: make text safe to insert into the page
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+// Links
+const ghUrl = SETTINGS.githubUsername ? `https://github.com/${SETTINGS.githubUsername}` : "https://github.com";
+["github-link", "foot-github"].forEach(id => document.getElementById(id).href = ghUrl);
+["substack-link", "foot-substack"].forEach(id => document.getElementById(id).href = SETTINGS.substackUrl);
+
+// Blog cards
+document.getElementById("blog-grid").innerHTML = BLOG_POSTS.map(p => `
+  <a class="card" href="${esc(p.url)}" target="_blank" rel="noopener">
+    <div class="pills"><span class="pill">${esc(p.tag)}</span></div>
+    <h3>${esc(p.title)}</h3>
+    <p>${esc(p.summary)}</p>
+    <span class="meta">${esc(p.date)} · Substack</span>
+    <span class="more">Read post →</span>
+  </a>`).join("") + `
+  <a class="card" href="${esc(SETTINGS.substackUrl)}/subscribe" target="_blank" rel="noopener">
+    <div class="pills"><span class="pill blue">Newsletter</span></div>
+    <h3>More posts on the way</h3>
+    <p>Subscribe for free on Substack and get each new article by email as soon as it's out.</p>
+    <span class="more">Subscribe →</span>
+  </a>`;
+
+// Project cards
+const projectCard = r => `
+  <a class="card" href="${esc(r.html_url)}" target="_blank" rel="noopener">
+    <h3 class="mono">${esc(r.name)}</h3>
+    <p>${esc(r.description || "No description yet.")}</p>
+    <div class="pills">
+      ${r.language ? `<span class="pill blue">${esc(r.language)}</span>` : ""}
+      <span class="pill">★ ${esc(r.stargazers_count ?? 0)}</span>
+    </div>
+  </a>`;
+
+// Shown until the GitHub account has public projects (or if GitHub can't be reached)
+const showSamples = () => {
+  document.getElementById("projects-grid").innerHTML = `
+  <a class="card" href="${esc(ghUrl)}" target="_blank" rel="noopener">
+    <div class="pills"><span class="pill blue">Coming soon</span></div>
+    <h3>First projects on the way</h3>
+    <p>We're preparing hands-on tools and labs you can run yourself. Follow us on GitHub to see them as soon as they're published.</p>
+    <span class="more">Follow on GitHub →</span>
+  </a>`;
+};
+
+const loadProjects = async () => {
+  if (!SETTINGS.githubUsername) {
+    showSamples();
+    return;
+  }
+  try {
+    const res = await fetch(`https://api.github.com/users/${encodeURIComponent(SETTINGS.githubUsername)}/repos?sort=updated&per_page=30`);
+    if (!res.ok) throw new Error(res.status);
+    const repos = (await res.json()).filter(r => !r.fork).slice(0, SETTINGS.maxProjects);
+    if (!repos.length) { showSamples(); return; }
+    document.getElementById("projects-grid").innerHTML = repos.map(projectCard).join("");
+  } catch (e) {
+    showSamples();
+  }
+};
+loadProjects();
+
+// Ask form
+const formOpenedAt = Date.now();
+const formKey = () => atob(SETTINGS.web3formsKey).split("").reverse().join("");
+let lastSent = 0;
+document.getElementById("ask-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const status = document.getElementById("form-status");
+  // Bot checks: hidden trap box ticked, or sent within 3 seconds of the page opening
+  if (e.target.botcheck.checked || Date.now() - formOpenedAt < 3000) {
+    status.style.color = "#c4b5fd";
+    status.textContent = "Thanks! Your question was sent. We'll reply by email.";
+    return;
+  }
+  // Only one question per minute from the same visit
+  if (Date.now() - lastSent < 60000) {
+    status.style.color = "var(--muted)";
+    status.textContent = "Your question was already sent. Please wait a minute before sending another.";
+    return;
+  }
+  if (!SETTINGS.web3formsKey) {
+    status.style.color = "var(--muted)";
+    status.textContent = "Preview mode: the form isn't connected yet. Add a free Web3Forms key in SETTINGS to receive questions by email.";
+    return;
+  }
+  const data = Object.fromEntries(new FormData(e.target));
+  delete data.botcheck;
+  data.access_key = formKey();
+  data.subject = `ClueSEC question: ${data.topic}`;
+  status.style.color = "var(--muted)";
+  status.textContent = "Sending…";
+  try {
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(data)
+    });
+    const out = await res.json();
+    if (!out.success) throw new Error(out.message);
+    status.style.color = "#c4b5fd";
+    status.textContent = "Thanks! Your question was sent. We'll reply by email.";
+    lastSent = Date.now();
+    e.target.reset();
+  } catch (err) {
+    status.style.color = "#ff7b72";
+    status.textContent = "Sorry, something went wrong. Please try again later.";
+  }
+});
+}
+</script>
+</body>
+</html>
