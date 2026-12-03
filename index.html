@@ -483,7 +483,8 @@ const SETTINGS = {
   githubUsername: "Clue-SEC",
   substackUrl: "https://cluesec.substack.com",
   web3formsKey: "MzgzNzQ1ZTkyNWU1LWE1MGItNmI4NC02YzU1LTQ5ODVjM2Iw", // encoded Web3Forms key
-  maxProjects: 6
+  maxProjects: 6,
+  hiddenRepos: ["cluesec"] // repos not shown in the Projects section (this website's own code)
 };
 
 /* Blog posts: add a new block for each Substack post (newest first) */
@@ -556,7 +557,7 @@ const loadProjects = async () => {
   try {
     const res = await fetch(`https://api.github.com/users/${encodeURIComponent(SETTINGS.githubUsername)}/repos?sort=updated&per_page=30`);
     if (!res.ok) throw new Error(res.status);
-    const repos = (await res.json()).filter(r => !r.fork).slice(0, SETTINGS.maxProjects);
+    const repos = (await res.json()).filter(r => !r.fork && !SETTINGS.hiddenRepos.includes(r.name.toLowerCase())).slice(0, SETTINGS.maxProjects);
     if (!repos.length) { showSamples(); return; }
     document.getElementById("projects-grid").innerHTML = repos.map(projectCard).join("");
   } catch (e) {
